@@ -17,7 +17,7 @@ const AI_ENGINES = [
     signals: ['FAQPage Schema', 'SoftwareApplication JSON-LD', 'E-E-A-T Guide Cluster'],
     proofTitle: '#1 Ranking + Google AI Overview — destination management software',
     proofImage:
-      '/media/02-sriggle/Google rankings (proof)/destination management software - rank-1 + AI Overview.webp',
+      '/media/02-sriggle/Google rankings (proof)/destination management software - rank-1-ai-overview.webp',
     proofCaption: 'Sriggle ranking #1 organically and cited inside Google AI Overview.',
   },
   {

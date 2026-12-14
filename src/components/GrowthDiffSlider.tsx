@@ -21,7 +21,7 @@ const COMPARISONS = [
     afterTitle: 'After (4 Months)',
     afterStat: '#1 DMC Software + Cited in AI Overview',
     image:
-      '/media/02-sriggle/Google rankings (proof)/destination management software - rank-1 + AI Overview.webp',
+      '/media/02-sriggle/Google rankings (proof)/destination management software - rank-1-ai-overview.webp',
   },
 ];
 

@@ -205,7 +205,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     proofs: [
       {
         title: '#1 Ranking + Google AI Overview Citation',
-        image: '/media/02-sriggle/Google rankings (proof)/destination management software - rank-1 + AI Overview.webp',
+        image: '/media/02-sriggle/Google rankings (proof)/destination management software - rank-1-ai-overview.webp',
         caption: 'Sriggle ranking #1 organically and cited inside Google AI Overview for "destination management software".',
       },
       {
