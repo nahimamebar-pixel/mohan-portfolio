@@ -71,24 +71,30 @@ export const GrowthDiffSlider: React.FC = () => {
         transition={{ duration: 0.45 }}
         className="mt-6 overflow-hidden rounded-3xl border border-black/10 bg-[#0D0F14] p-4 text-white shadow-xl sm:p-6 dark:border-white/15"
       >
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-black select-none sm:aspect-[21/9]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-white select-none sm:aspect-[21/9]">
           <img
             src={active.image}
             alt={active.afterTitle}
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-contain bg-white"
           />
 
+          {/* BEFORE Layer clipped via clipPath so image never squishes or misaligns at corners */}
           <div
-            style={{ width: `${sliderPos}%` }}
-            className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-white bg-[#0D0F14]/85 backdrop-blur-xs"
+            style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+            className="pointer-events-none absolute inset-0 bg-[#0D0F14]/80"
           >
             <img
               src={active.image}
               alt={active.beforeTitle}
-              className="h-full w-full max-w-none object-cover object-center opacity-25 grayscale"
-              style={{ width: '100vw', maxWidth: '100%' }}
+              className="h-full w-full object-contain opacity-25 grayscale"
             />
           </div>
+
+          {/* Vertical Divider Line */}
+          <div
+            style={{ left: `${sliderPos}%` }}
+            className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_10px_rgba(0,0,0,0.4)]"
+          />
 
           <div className="pointer-events-none absolute top-3 left-3 z-10 rounded-xl border border-white/20 bg-black/80 px-2.5 py-1.5 backdrop-blur-md sm:top-4 sm:left-4 sm:px-3 sm:py-2">
             <div className="whitespace-nowrap font-mono text-[10px] font-semibold text-zinc-200 uppercase">
