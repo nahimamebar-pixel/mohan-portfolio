@@ -70,6 +70,9 @@ export interface SeoArticle {
   title: string;
   highlights: string;
   slug: string;
+  image: string;
+  brand: 'Sriggle' | 'AYAN Insights';
+  url: string;
 }
 
 export interface ExperienceItem {
@@ -92,9 +95,9 @@ export const PROFILE = {
   phone: '+91 98210 37438',
   linkedin: 'https://www.linkedin.com/in/mohanyadav20/',
   currentPortfolio: 'https://mohan-yadav.netlify.app',
-  avatar: '/media/01-profile/Mohan avatar.webp',
-  photo: '/media/01-profile/Mohan photo.webp',
-  cutout: '/media/01-profile/mohan-cutout.png',
+  avatar: '/media/01-profile/mohan-new-cutout.png',
+  photo: '/media/01-profile/mohan-new-cutout.png',
+  cutout: '/media/01-profile/mohan-new-cutout.png',
   resumePdf: '/media/01-profile/Mohan Yadav Resume.pdf',
   shortBio:
     '5+ years in SEO, GEO and social media marketing, growing brands through organic search, AI search and community. Currently leading SEO at Sriggle, a B2B travel-tech SaaS, where our pages rank #1–2 for core commercial keywords and get cited in Google AI Overviews.',
@@ -640,36 +643,54 @@ export const SEO_ARTICLES: SeoArticle[] = [
     title: 'DMC Software: The Complete Guide to Running a Smarter Destination Management Company',
     highlights: '~3,000 words · 9-question FAQ · 8+ internal links',
     slug: 'sriggle.com/blogs/dmc-software-explained',
+    image: '/media/blogs/sriggle-blog-1.png',
+    brand: 'Sriggle',
+    url: 'https://www.sriggle.com/blogs/dmc-software-explained',
   },
   {
     keyword: 'travel booking software',
-    title: 'Travel Booking Software: The Complete 2026 Guide to Features, Types, and Choosing the Right Platform',
+    title: 'Travel Booking Software: The Complete 2026 Guide to Features, Types & Choosing a Platform',
     highlights: '~4,000 words · question-led H2s · comparison table',
     slug: 'sriggle.com/blogs/travel-booking-software-guide',
-  },
-  {
-    keyword: 'B2B travel portal development',
-    title: 'B2B Travel Portal Development: The 2026 Guide for DMCs, Tour Operators, and OTAs',
-    highlights: '~3,500 words · 7-question FAQ · build vs. buy costs',
-    slug: 'sriggle.com/blogs/b2b-travel-portal-development-guide',
+    image: '/media/blogs/sriggle-blog-2.jpg',
+    brand: 'Sriggle',
+    url: 'https://www.sriggle.com/blogs/travel-booking-software-guide',
   },
   {
     keyword: 'cloud-based travel agency software',
     title: 'Cloud-Based Travel Agency Software: A 2026 Buyer’s Guide',
     highlights: '~2,200 words · 5-question FAQ · cloud vs. on-premise table',
     slug: 'sriggle.com/blogs/cloud-based-travel-agency-software',
+    image: '/media/blogs/sriggle-blog-4.png',
+    brand: 'Sriggle',
+    url: 'https://www.sriggle.com/blogs/cloud-based-travel-agency-software',
   },
   {
     keyword: 'travel ERP software',
     title: 'Travel ERP Software: What It Actually Means (And How to Evaluate One)',
     highlights: '6-point checklist · 6-question FAQ · 8 internal links',
     slug: 'sriggle.com/blogs/travel-erp-software',
+    image: '/media/blogs/sriggle-blog-3.png',
+    brand: 'Sriggle',
+    url: 'https://www.sriggle.com/blogs/travel-erp-software',
   },
   {
-    keyword: 'travel technology for DMCs',
-    title: 'Travel Technology for DMCs: What Your Operation Needs in 2026',
-    highlights: '~4,000 words · 5-question FAQ · problem → solution structure',
-    slug: 'sriggle.com/blogs/travel-technology-for-dmcs',
+    keyword: 'Salesforce Flows',
+    title: 'Record-Triggered Orchestration in Salesforce: Step-by-Step Guide (Mohit Bansal)',
+    highlights: 'MVP Guest Blog · 0 → 20 DA Outreach Engine',
+    slug: 'ayaninsights.com/record-triggered-orchestration',
+    image: '/media/blogs/ayan-blog-3.png',
+    brand: 'AYAN Insights',
+    url: 'https://ayaninsights.com/author/mohit-bansal/',
+  },
+  {
+    keyword: 'Dreamforce 2025',
+    title: 'Dreamforce 2025 & Agentforce Ecosystem Breakdown (Mohit Bansal)',
+    highlights: 'Salesforce Community Hub · 200+ Guest Contributions',
+    slug: 'ayaninsights.com/dreamforce-2025',
+    image: '/media/blogs/ayan-blog-4.jpg',
+    brand: 'AYAN Insights',
+    url: 'https://ayaninsights.com/author/mohit-bansal/',
   },
 ];
 

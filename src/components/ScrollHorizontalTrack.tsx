@@ -11,10 +11,6 @@ interface ScrollHorizontalTrackProps {
   itemCount: number;
 }
 
-/**
- * Translates vertical page scroll into smooth right-to-left horizontal card movement
- * on desktop (>= 768px), with native touch-swipe fallback on mobile.
- */
 export const ScrollHorizontalTrack: React.FC<ScrollHorizontalTrackProps> = ({
   id,
   eyebrow,
@@ -58,7 +54,6 @@ export const ScrollHorizontalTrack: React.FC<ScrollHorizontalTrackProps> = ({
       const viewWidth = viewportRef.current.clientWidth;
       const overflow = Math.max(0, trackWidth - viewWidth);
       setMaxTranslate(overflow);
-      // Give generous vertical scroll runway proportional to horizontal overflow
       const runway = overflow > 0 ? overflow + window.innerHeight * 0.95 : undefined;
       setOuterHeight(runway);
     };
@@ -102,7 +97,7 @@ export const ScrollHorizontalTrack: React.FC<ScrollHorizontalTrackProps> = ({
   const scrollStep = (direction: -1 | 1) => {
     if (!isDesktop && mobileScrollRef.current) {
       mobileScrollRef.current.scrollBy({
-        left: direction * 340,
+        left: direction * 320,
         behavior: 'smooth',
       });
       return;
@@ -132,17 +127,16 @@ export const ScrollHorizontalTrack: React.FC<ScrollHorizontalTrackProps> = ({
             : 'mx-auto max-w-6xl px-4'
         }
       >
-        {/* Header bar */}
-        <div className="mx-auto w-full max-w-6xl px-4">
+        <div className="mx-auto w-full max-w-6xl px-0 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#FB4D1E] uppercase">
+              <p className="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase dark:text-blue-400">
                 {eyebrow}
               </p>
-              <h2 className="mt-1 text-3xl font-bold tracking-tight text-[#1F1F1F] sm:text-4xl dark:text-white">
+              <h2 className="mt-1 text-3xl font-semibold tracking-[-0.03em] text-[#111113] sm:text-4xl dark:text-white">
                 {title}
               </h2>
-              <p className="mt-1.5 text-sm text-[#555555] dark:text-zinc-400">{subtitle}</p>
+              <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">{subtitle}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -152,7 +146,7 @@ export const ScrollHorizontalTrack: React.FC<ScrollHorizontalTrackProps> = ({
                   type="button"
                   onClick={() => scrollStep(-1)}
                   aria-label="Scroll left"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2D2D2D] text-white transition-all hover:bg-[#1F1F1F] active:scale-90"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-black/10 bg-white text-[#111113] transition-all hover:bg-zinc-100 active:scale-90 dark:border-white/15 dark:bg-[#11141B] dark:text-white"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -160,7 +154,7 @@ export const ScrollHorizontalTrack: React.FC<ScrollHorizontalTrackProps> = ({
                   type="button"
                   onClick={() => scrollStep(1)}
                   aria-label="Scroll right"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FB4D1E] text-white transition-all hover:bg-[#e03e12] active:scale-90"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-white transition-all hover:bg-[#1D4ED8] active:scale-90"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -168,23 +162,21 @@ export const ScrollHorizontalTrack: React.FC<ScrollHorizontalTrackProps> = ({
             </div>
           </div>
 
-          {/* Scroll Progress Track */}
           {isDesktop && maxTranslate > 0 && (
             <div className="mt-5 flex items-center gap-3">
               <div className="h-1 flex-1 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
                 <div
-                  className="h-full rounded-full bg-[#FB4D1E] transition-[width] duration-75"
+                  className="h-full rounded-full bg-[#2563EB] transition-[width] duration-75"
                   style={{ width: `${Math.max(6, progress * 100)}%` }}
                 />
               </div>
-              <span className="font-mono text-[11px] font-medium text-[#666666] dark:text-zinc-400">
+              <span className="font-mono text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                 Scroll down → swipes right to left
               </span>
             </div>
           )}
         </div>
 
-        {/* Horizontal Track */}
         <div
           ref={isDesktop ? viewportRef : mobileScrollRef}
           className={

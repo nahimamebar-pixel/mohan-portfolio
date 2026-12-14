@@ -105,7 +105,6 @@ export const AppleIcon: React.FC<AppleIconProps> = ({
       title={label}
       aria-label={label}
     >
-      {/* Subtle Apple glass top highlight */}
       <div className="pointer-events-none absolute inset-0 rounded-[24%] bg-gradient-to-b from-white/30 via-transparent to-black/15" />
       <IconComponent className={`${GLYPH_SIZES[size]} relative z-10 drop-shadow-sm`} strokeWidth={2} />
     </div>

@@ -1,10 +1,42 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { ArrowDownRight, Check, Copy, FileDown, Sparkles } from 'lucide-react';
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { PROFILE } from '../data/portfolioData';
 
 export const BentoHero: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const xLeft = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const xRight = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 60]);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(mouseY, [-200, 200], [7, -7]), { stiffness: 180, damping: 20 });
+  const rotateY = useSpring(useTransform(mouseX, [-200, 200], [-8, 8]), { stiffness: 180, damping: 20 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left - rect.width / 2);
+    mouseY.set(e.clientY - rect.top - rect.height / 2);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -17,155 +49,174 @@ export const BentoHero: React.FC = () => {
   };
 
   return (
-    <section id="overview" className="mx-auto max-w-6xl px-4 pt-8 pb-10">
-      {/* Top Hello! Pill + Radial Sparks */}
+    <section
+      id="overview"
+      ref={heroRef}
+      className="relative overflow-hidden border-b border-black/10 bg-[#F9F8F6] pt-8 pb-16 dark:border-white/10 dark:bg-[#090B0F] sm:pt-12 sm:pb-24"
+    >
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="flex flex-col items-center text-center"
-      >
-        <div className="relative inline-flex items-center">
-          {/* Doodle sparks */}
-          <svg
-            width="24"
-            height="22"
-            viewBox="0 0 24 22"
-            fill="none"
-            className="absolute -top-4 -right-5 text-[#FB4D1E]"
-          >
-            <path d="M4 16L10 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M11 18L19 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M1 10L3 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </svg>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#1F1F1F]/20 bg-white px-4 py-1.5 text-xs font-semibold text-[#1F1F1F] shadow-xs dark:border-white/25 dark:bg-[#1E1E1E] dark:text-white">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
-            Open to Full-Time Roles · Currently at Sriggle
-          </span>
-        </div>
+        animate={{ scale: [1, 1.12, 1], opacity: [0.35, 0.5, 0.35] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-blue-500/20 blur-[110px]"
+      />
+      <motion.div
+        animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.45, 0.25] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="pointer-events-none absolute top-24 right-1/4 h-80 w-80 rounded-full bg-emerald-500/20 blur-[110px]"
+      />
 
-        <h1 className="mt-4 text-4xl leading-[1.1] font-bold tracking-tight text-[#1F1F1F] sm:text-6xl lg:text-[64px] dark:text-white">
-          I&rsquo;m <span className="text-[#FB4D1E]">{PROFILE.name},</span>
-          <span className="block">SEO, AEO &amp; GEO Growth Lead</span>
-        </h1>
-      </motion.div>
-
-      {/* 3-Column Hero Stage */}
-      <div className="mt-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-        {/* Left Quote + Stat */}
+      <div className="pointer-events-none absolute inset-x-0 top-24 hidden select-none overflow-hidden lg:block">
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="order-2 flex flex-col justify-between gap-6 lg:order-1 lg:col-span-3"
+          style={{ x: xLeft }}
+          className="whitespace-nowrap font-mono text-[11vw] leading-none font-bold tracking-tighter text-black/[0.035] dark:text-white/[0.04]"
         >
-          <div>
-            <span className="font-serif-brand text-5xl leading-none text-[#1F1F1F] dark:text-white">
-              &ldquo;
-            </span>
-            <p className="-mt-2 text-sm leading-relaxed font-medium text-[#555555] dark:text-zinc-300">
-              Search tells me what buyers want, social tells me how they hear it, and AI decides who gets quoted.
-            </p>
-          </div>
-
-          <div className="border-t border-black/10 pt-4 dark:border-white/10">
-            <div className="text-3xl font-extrabold text-[#1F1F1F] dark:text-white">7x</div>
-            <div className="text-xs font-medium text-[#666666] dark:text-zinc-400">
-              Organic Traffic Growth (Rasayanam)
-            </div>
-          </div>
+          FINDABLE · CITED · FOLLOWABLE ·
         </motion.div>
-
-        {/* Center Portrait + #FB4D1E Semi-Circle + Floating Dual Pill */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative order-1 flex flex-col items-center lg:order-2 lg:col-span-6"
+          style={{ x: xRight }}
+          className="mt-2 whitespace-nowrap font-serif-editorial text-[10vw] leading-none italic text-blue-600/[0.05] dark:text-blue-400/[0.06]"
         >
-          {/* Floating doodle star */}
-          <motion.svg
-            animate={{ rotate: [0, 12, 0], y: [0, -5, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-            width="28"
-            height="28"
-            viewBox="0 0 24 24"
-            fill="none"
-            className="absolute top-6 right-10 z-10 text-[#FB4D1E]"
-          >
-            <path
-              d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinejoin="round"
-            />
-          </motion.svg>
+          SEO · AEO · GEO · SOCIAL GROWTH ·
+        </motion.div>
+      </div>
 
-          <div className="relative flex w-full max-w-[380px] flex-col items-center pt-4">
-            {/* Bottom-anchored #FB4D1E Semi-Circle */}
-            <div className="absolute bottom-0 h-56 w-full rounded-t-full bg-[#FB4D1E] shadow-xl shadow-[#FB4D1E]/25 sm:h-64" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-2xl border border-black/10 bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold text-[#111113] shadow-xs backdrop-blur sm:rounded-full dark:border-white/15 dark:bg-[#11141B]/90 dark:text-white"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                Open to Full-Time SEO, AEO &amp; GEO Roles
+              </span>
+              <span className="hidden text-zinc-300 sm:inline dark:text-zinc-600">|</span>
+              <span className="font-mono text-[#2563EB] dark:text-blue-400">Leading SEO @ Sriggle</span>
+            </motion.div>
 
-            {/* Portrait Cutout (transparent PNG standing in front of #FB4D1E semi-circle) */}
-            <div className="relative z-10 flex h-80 w-72 items-end justify-center sm:h-92 sm:w-80">
-              <img
-                src={PROFILE.cutout}
-                alt={PROFILE.name}
-                className="h-full w-auto object-contain object-bottom drop-shadow-xl"
-              />
-            </div>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-5 text-[2.65rem] leading-[1.02] font-semibold tracking-[-0.04em] text-[#111113] sm:text-6xl lg:text-[4.35rem] dark:text-white"
+            >
+              Turn search into{' '}
+              <span className="font-serif-editorial font-normal italic text-[#2563EB] dark:text-blue-400">
+                pipeline,
+              </span>{' '}
+              AI into{' '}
+              <span className="font-serif-editorial font-normal italic text-emerald-600 dark:text-emerald-400">
+                citations,
+              </span>{' '}
+              and feeds into{' '}
+              <span className="underline decoration-[#2563EB]/40 decoration-4 underline-offset-8">
+                fans.
+              </span>
+            </motion.h1>
 
-            {/* Bottom Dual-Pill Capsule */}
-            <div className="relative z-20 -mt-7 flex items-center gap-2 rounded-full border border-black/10 bg-white/95 p-1.5 shadow-xl backdrop-blur-md dark:border-white/15 dark:bg-[#212121]/95">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16 }}
+              className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-300"
+            >
+              I&rsquo;m <strong className="text-[#111113] dark:text-white">{PROFILE.name}</strong> — 5+ years scaling organic search (<strong className="font-mono text-[#111113] dark:text-white">7x</strong>), Google AI Overviews (<strong className="font-mono text-[#2563EB] dark:text-blue-400">#1</strong>), and organic LinkedIn (<strong className="font-mono text-emerald-600 dark:text-emerald-400">2K → 50K</strong>) using Search Console data, Claude AI &amp; AI Studio workflows.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.24 }}
+              className="mt-7 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
+            >
               <a
-                href="#case-studies"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#FB4D1E] px-5 py-2.5 text-xs font-semibold text-white transition-transform hover:scale-105 active:scale-95"
+                href="#growth-diff"
+                className="group col-span-2 inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#111113] px-6 text-xs font-semibold text-white shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5 hover:bg-[#2563EB] active:scale-95 dark:bg-white dark:text-[#090B0F] dark:hover:bg-blue-400"
               >
-                <span>Case Studies</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <span>See Interactive Proof</span>
+                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
+
+              <a
+                href="#aeo-lab"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-blue-600/30 bg-blue-600/10 px-3 text-xs font-semibold text-[#2563EB] transition-all hover:bg-blue-600/15 active:scale-95 sm:h-12 sm:px-5 dark:border-blue-400/30 dark:text-blue-400"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span>AI Citation Lab</span>
+              </a>
+
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-[#1F1F1F] transition-colors hover:bg-[#F2F2F2] dark:text-white dark:hover:bg-[#2D2D2D]"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-black/10 bg-white px-3 text-xs font-semibold text-[#111113] transition-all hover:border-black/30 active:scale-95 sm:h-12 sm:px-4 dark:border-white/15 dark:bg-[#11141B] dark:text-white"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
-                <span>{copied ? 'Email Copied' : 'Copy Email'}</span>
+                <span>{copied ? 'Copied!' : 'Copy Email'}</span>
               </button>
-            </div>
-          </div>
-        </motion.div>
 
-        {/* Right 5-Star Rating + 5+ Years */}
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="order-3 flex flex-col justify-between gap-6 text-left lg:col-span-3 lg:text-right"
-        >
-          <div className="flex flex-col lg:items-end">
-            <div className="flex items-center gap-1 text-[#FB4D1E]">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-current" />
-              ))}
-            </div>
-            <div className="mt-2 text-3xl font-extrabold text-[#1F1F1F] dark:text-white">
-              5+ Years
-            </div>
-            <div className="text-xs font-medium text-[#666666] dark:text-zinc-400">
-              SEO · AEO · GEO · AI Workflows
-            </div>
-            <div className="mt-3 h-0.5 w-20 bg-[#FB4D1E]" />
+              <a
+                href={PROFILE.resumePdf}
+                target="_blank"
+                rel="noreferrer"
+                className="col-span-2 inline-flex h-11 items-center justify-center gap-1.5 rounded-2xl border border-black/10 bg-white px-4 text-xs font-semibold text-[#111113] transition-all hover:border-black/30 active:scale-95 sm:hidden dark:border-white/15 dark:bg-[#11141B] dark:text-white"
+              >
+                <FileDown className="h-3.5 w-3.5" />
+                <span>Download Resume PDF</span>
+              </a>
+            </motion.div>
           </div>
 
-          <div className="border-t border-black/10 pt-4 dark:border-white/10">
-            <div className="text-3xl font-extrabold text-[#1F1F1F] dark:text-white">
-              2K → 50K
-            </div>
-            <div className="text-xs font-medium text-[#666666] dark:text-zinc-400">
-              Organic LinkedIn Scale (₹0 Ads)
-            </div>
+          <div
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{ perspective: 1000 }}
+            className="relative flex justify-center lg:col-span-5"
+          >
+            <motion.div
+              style={{ rotateX, rotateY, y: portraitY }}
+              className="relative flex h-[360px] w-full max-w-[360px] items-end justify-center overflow-hidden rounded-[32px] border border-black/10 bg-gradient-to-b from-[#0D0F14] via-[#131926] to-[#0D0F14] pt-6 shadow-2xl sm:h-[420px] dark:border-white/15"
+            >
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(37,99,235,0.32),transparent_65%)]" />
+
+              <img
+                src={PROFILE.cutout}
+                alt={PROFILE.name}
+                className="relative z-10 h-[92%] w-auto object-contain object-bottom grayscale contrast-110 drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)]"
+              />
+
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute top-4 left-4 z-20 rounded-2xl border border-white/15 bg-black/65 px-3 py-2 text-white backdrop-blur-md"
+              >
+                <div className="font-mono text-xs font-bold text-emerald-400">#1 + AI Overview</div>
+                <div className="text-[10px] text-zinc-300">Sriggle · SaaS</div>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+                className="absolute top-14 right-4 z-20 rounded-2xl border border-white/15 bg-black/65 px-3 py-2 text-white backdrop-blur-md"
+              >
+                <div className="font-mono text-xs font-bold text-blue-400">7x Organic</div>
+                <div className="text-[10px] text-zinc-300">Rasayanam · D2C</div>
+              </motion.div>
+
+              <div className="absolute inset-x-3 bottom-3 z-20 flex items-center justify-between rounded-2xl border border-white/15 bg-black/75 px-4 py-2.5 text-white backdrop-blur-xl">
+                <div>
+                  <div className="text-xs font-semibold">{PROFILE.name}</div>
+                  <div className="text-[10px] text-zinc-400">Delhi NCR · 5+ Yrs Experience</div>
+                </div>
+                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+                  2K → 50K LinkedIn
+                </span>
+              </div>
+            </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

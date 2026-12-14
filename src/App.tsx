@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import { ScrollAndSpotlight } from './components/ScrollAndSpotlight';
 import { Navbar } from './components/Navbar';
 import { BentoHero } from './components/BentoHero';
-import { ServicesAndTimeline } from './components/ServicesAndTimeline';
+import { VelocityMarquee } from './components/VelocityMarquee';
+import { GrowthDiffSlider } from './components/GrowthDiffSlider';
+import { AeoCitationLab } from './components/AeoCitationLab';
 import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { CreativeVaultSection } from './components/CreativeVaultSection';
-import { InteractivePlayground } from './components/InteractivePlayground';
+import { BlogShowcaseSection } from './components/BlogShowcaseSection';
+import { ExperienceAndSkills } from './components/ExperienceAndSkills';
 import { FaqAndFooter } from './components/FaqAndFooter';
 import {
   CarouselModal,
@@ -47,13 +51,18 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#1F1F1F] transition-colors duration-300 dark:bg-[#0D0D0D] dark:text-white">
+    <div className="min-h-screen bg-[#F9F8F6] text-[#111113] transition-colors duration-300 dark:bg-[#090B0F] dark:text-white">
+      <ScrollAndSpotlight />
       <Navbar isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
 
       <main>
         <BentoHero />
 
-        <ServicesAndTimeline />
+        <VelocityMarquee />
+
+        <GrowthDiffSlider />
+
+        <AeoCitationLab onOpenProof={openProof} />
 
         <CaseStudiesSection onSelectCaseStudy={setSelectedStudy} />
 
@@ -63,7 +72,9 @@ export function App() {
           onOpenImage={openProof}
         />
 
-        <InteractivePlayground onOpenProof={openProof} />
+        <BlogShowcaseSection />
+
+        <ExperienceAndSkills />
 
         <FaqAndFooter />
       </main>

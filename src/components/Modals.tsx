@@ -39,23 +39,25 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
         className="relative h-full w-full max-w-2xl overflow-y-auto bg-white p-6 shadow-2xl dark:bg-zinc-950 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close case study"
-          className="sticky top-0 float-right flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white/90 text-zinc-700 shadow-sm backdrop-blur transition-transform hover:scale-105 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-        >
-          <X className="h-4 w-4" />
-        </button>
-
-        <div className="pr-10">
+        <div className="sticky top-0 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between border-b border-zinc-200/80 bg-white/95 px-6 py-3.5 backdrop-blur-md sm:-mx-8 sm:-mt-8 sm:px-8 dark:border-zinc-800 dark:bg-zinc-950/95">
           <span
-            className="inline-block rounded-full px-3 py-1 font-mono text-xs font-bold text-white"
+            className="inline-block rounded-full px-3 py-1 font-mono text-[11px] font-bold text-white"
             style={{ backgroundColor: study.accentColor }}
           >
             {study.company} · {study.industry}
           </span>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close case study"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 shadow-sm transition-transform hover:scale-105 active:scale-95 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-extrabold tracking-tight text-zinc-950 sm:text-3xl dark:text-white">
             {study.headline}
           </h2>
           <p className="mt-1 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
@@ -63,7 +65,6 @@ export const CaseStudyDrawer: React.FC<CaseStudyDrawerProps> = ({
           </p>
         </div>
 
-        {/* KPI strip */}
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {study.keyResults.map((kpi) => (
             <div
@@ -251,7 +252,7 @@ export const CarouselModal: React.FC<CarouselModalProps> = ({ deck, onClose }) =
             type="button"
             onClick={onClose}
             aria-label="Close deck"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
           >
             <X className="h-4 w-4" />
           </button>
@@ -357,7 +358,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({ video, onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Close video"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
           >
             <X className="h-4 w-4" />
           </button>
@@ -410,7 +411,7 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ data, onClose }) =
             type="button"
             onClick={onClose}
             aria-label="Close image preview"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-800 text-zinc-200 hover:bg-zinc-700"
           >
             <X className="h-4 w-4" />
           </button>
