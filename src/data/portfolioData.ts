@@ -502,7 +502,7 @@ export const VIDEO_PIECES: VideoPiece[] = [
     category: 'Influencer Campaign',
     roasOrStat: '3.4K Likes',
     note: 'Beauty & fitness creator. Hair and skin benefits for women’s audience, tracked via code.',
-    videoUrl: '/media/03-rasayanam/Videos/Influencer - Nidhi Agrawal - Biotin + Collagen.mp4',
+    videoUrl: '/media/03-rasayanam/Videos/Influencer - Nidhi Agrawal - Biotin-Collagen.mp4',
     thumbnailUrl: '/media/03-rasayanam/Videos/Thumbnails/Influencer - Nidhi Agrawal.jpg',
   },
   {
@@ -577,7 +577,7 @@ export const SOCIAL_POSTS: SocialPost[] = [
     title: 'Product Benefits · Biotin + Collagen',
     category: 'D2C Creative',
     whyItWorks: 'Benefit-led creative for shoppers comparing supplements.',
-    image: '/media/03-rasayanam/Social posts/Product benefits - Biotin + Collagen.webp',
+    image: '/media/03-rasayanam/Social posts/Product benefits - Biotin-Collagen.webp',
   },
   {
     id: 'rasayanam-trust',
