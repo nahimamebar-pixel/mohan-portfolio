@@ -71,11 +71,11 @@ export const GrowthDiffSlider: React.FC = () => {
         transition={{ duration: 0.45 }}
         className="mt-6 overflow-hidden rounded-3xl border border-black/10 bg-[#0D0F14] p-4 text-white shadow-xl sm:p-6 dark:border-white/15"
       >
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-white select-none sm:aspect-[21/9]">
+        <div className="relative mx-auto aspect-[16/9] w-full max-w-4xl overflow-hidden rounded-2xl bg-white select-none">
           <img
             src={active.image}
             alt={active.afterTitle}
-            className="h-full w-full object-contain bg-white"
+            className="h-full w-full object-cover object-center"
           />
 
           {/* BEFORE Layer clipped via clipPath so image never squishes or misaligns at corners */}
@@ -86,7 +86,7 @@ export const GrowthDiffSlider: React.FC = () => {
             <img
               src={active.image}
               alt={active.beforeTitle}
-              className="h-full w-full object-contain opacity-25 grayscale"
+              className="h-full w-full object-cover object-center opacity-25 grayscale"
             />
           </div>
 
